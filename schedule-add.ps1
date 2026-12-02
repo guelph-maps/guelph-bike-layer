@@ -13,13 +13,20 @@ $action = New-ScheduledTaskAction `
 # Weekly, because this is the fastest-changing layer the City publishes (52
 # rows added between the audit and 2026-10-09, 61 dated 2026) but its service
 # carries no edit date to poll; the gap page diffs against live OSM each run.
-# The 16:30 band is full (one sibling a day, Monday to Sunday), and the 19:30
-# band has guelph-water on Monday, guelph-gardens on Tuesday and
-# toronto-poster-columns on Wednesday (registered 2026-10-24, the day this
-# layer was built for that slot), so this takes Thursday 19:30 -- three hours
-# clear of Thursday's 16:30 bus-stops run, so no two of them drive tippecanoe
-# in the same WSL instance at once.
-$trigger  = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Thursday -At "19:30"
+# Weekly layers hold one of two bands, so no two drive tippecanoe in the same WSL
+# instance at once: 16:30 (one sibling a day, Monday to Sunday) and, since
+# 2026-12-02, 10:00 -- Monday guelph-water, Tuesday guelph-gardens, Wednesday
+# toronto-poster-columns, Thursday guelph-bike. The 10:00 band was 19:30 until
+# then; it moved so the evenings stay quiet. Its retries (two, half an hour
+# apart) end well before the 16:30 band, and toronto-parks (daily 08:15, about
+# 15 min) is done before it starts.
+# The live task's action is wrapped by task-beholder's taskrun.exe. Re-running
+# this script drops the wrap (re-apply with task-beholder's wrap-tasks.ps1); to
+# change only the time, use Set-ScheduledTask -Trigger.
+$trigger  = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Thursday -At "10:00"
+# StartBoundary without an offset: -At alone pins today's UTC offset, and the
+# task then runs an hour off its time for half the year.
+$trigger.StartBoundary = (Get-Date "10:00").ToString("yyyy-MM-ddTHH:mm:ss")
 # Retries live in run-scheduled.cmd, not here: 'update' exits 75 when it sees no
 # usable link, and 70 when no Overpass mirror answered and the gap page fell back
 # to cached OSM (published first). The wrapper tries either again up to twice, half
@@ -30,5 +37,5 @@ $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Hour
 
 Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings -Force
 
-Write-Host "Scheduled '$taskName' to run weekly on Thursday at 19:30."
+Write-Host "Scheduled '$taskName' to run weekly on Thursday at 10:00."
 Write-Host "Log: $logFile"
