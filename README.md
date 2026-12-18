@@ -1,6 +1,6 @@
 # Guelph Bike Layer
 
-Turns the City of Guelph [Bike Facilities](https://gismaps.guelph.ca/hosting/rest/services/OpenData/OpenData2/FeatureServer/1)
+Turns the City of Guelph [Bike Facilities](https://explore.guelph.ca/datasets/0264e65cbb7e41778c55cc15b94f15fe_1)
 layer (1,514 lines, 210 km in service) into map-tile layers that OpenStreetMap
 mappers can add to the **JOSM** and **iD** editors as a reference overlay, and
 a weekly work list of what OSM is missing: newest City installs first, each

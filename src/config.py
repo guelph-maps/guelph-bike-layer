@@ -39,7 +39,11 @@ FEATURE_SERVER = (
 )
 QUERY_URL = f"{FEATURE_SERVER}/query"
 PAGE_SIZE = 1000
-DATASET_PAGE = FEATURE_SERVER
+# The layer's page in Guelph's open-data catalogue, by item id (the
+# guelph::bike-facilities slug follows the title). Not the FeatureServer URL:
+# by 2026-12-18 the City had disabled the Services Directory, so a browser gets
+# a 403 there, though the ?f= API the download uses still answers.
+DATASET_PAGE = "https://explore.guelph.ca/datasets/0264e65cbb7e41778c55cc15b94f15fe_1"
 # This layer REDISTRIBUTES City data as published tiles, and the licence
 # attaches a required attribution to that. It is carried on every page. See
 # the README section "Licence"; it is a condition, not a courtesy.
