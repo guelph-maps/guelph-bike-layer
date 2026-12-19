@@ -216,7 +216,7 @@ feature work, run `/speckit-clarify` before `/speckit-plan`; Git branches and
 commits remain manual. To install the matching CLI with Python 3.11+ and uv:
 
 ```sh
-uv tool install specify-cli==1.3.0
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.5.1
 specify version
 ```
 

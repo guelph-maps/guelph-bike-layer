@@ -63,6 +63,9 @@ These notes are a navigation aid, not a substitute for reading the owning code.
 ## Durable Decisions
 
 - 2026-11-03: Use Spec Kit with GitHub Copilot in this repository.
+- 2026-12-19: Pin Spec Kit 1.5.1 from the upstream tagged Git repository for
+  refreshes. Use `specify init --here --force --non-interactive --integration
+  copilot --integration-options="--skills" --script sh` to apply updates.
 - 2026-11-03: Use version-controlled project notes for persistent context; no
   external context engine or API key is required for project context.
 - 2026-11-04: Configure the optional OSM tagging-schema MCP server in `.mcp.json`.
